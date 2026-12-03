@@ -1,0 +1,52 @@
+# Example multi-provider routing configuration (zero secrets — keys load from .env)
+defaults:
+  temperature: 0.15
+  timeout_seconds: 120
+  max_length_retries: 1
+  retry_token_cap: 16000
+  stream: true
+
+nodes:
+  N2a:
+    role: primary_evidence_scout
+    routes:
+      - provider: google_gemini
+        family: google_gemini
+        env_key: GEMINI_API_KEY
+        base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+        model: gemini-2.5-flash
+        max_input_tokens: 900000
+        max_tokens: 6000
+
+  N2b:
+    role: heterodox_omission_scout
+    routes:
+      - provider: nvidia_nim
+        family: us_nvidia
+        env_key: NVIDIA_API_KEY
+        base_url: https://integrate.api.nvidia.com/v1
+        model: nvidia/llama-3.3-nemotron-super-49b-v1
+        max_input_tokens: 120000
+        max_tokens: 6000
+
+  N3:
+    role: blind_adversarial_falsifier
+    routes:
+      - provider: nvidia_nim
+        family: us_nvidia
+        env_key: NVIDIA_API_KEY
+        base_url: https://integrate.api.nvidia.com/v1
+        model: nvidia/llama-3.1-nemotron-ultra-253b-v1
+        max_input_tokens: 120000
+        max_tokens: 12000
+
+  N4:
+    role: cross_family_dialectical_resolver
+    routes:
+      - provider: mistral
+        family: europe_mistral
+        env_key: MISTRAL_API_KEY
+        base_url: https://api.mistral.ai/v1
+        model: mistral-large-latest
+        max_input_tokens: 120000
+        max_tokens: 8000
