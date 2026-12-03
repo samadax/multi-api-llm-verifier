@@ -1,0 +1,21 @@
+[project]
+name = "multi-api-llm-verifier"
+version = "0.1.0"
+description = "Fail-closed, cross-family multi-API LLM verification engine with blind claim shuffling and SHA-256 provenance."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.50",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
